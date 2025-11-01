@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог курсов</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/css/uikit.min.css" />
+</head>
+<body>
+<header>
+    <div class="uk-navbar-center uk-margin-top uk-margin-small-left">
+        <form method="get" action="{% url 'search' %}">
+            <span class="uk-form-icon" uk-icon="icon: search"></span>
+            <input class="uk-input" type="text" name="search" placeholder="Поиск" value="{{ search_course }}" style="width: 400px;">
+            <button type="submit" class="uk-button uk-button-primary">Найти</button>
+            {% if search_course %}
+            <a href="{% url 'search' %}" class="uk-button uk-button-primary">Сброс</a>
+            {% endif %}
+            <a href="{% url 'advanced_search'%}" class="uk-button uk-button-primary">Расширенный поиск</a>
+        </form>
+    </div>
+</header>
+    <h1 class="uk-margin-small-left">Список курсов</h1>
+    <table class="uk-table uk-table-striped uk-table-hover no-caps">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Предмет</th>
+                <th>Продолжительность</th>
+                <th>Преподаватель</th>
+                <th>Стоимость</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.lesson }}</td>
+                <td>{{ course.length }}</td>
+                <td>{{ course.teacher }}</td>
+                <td>{{course.cost}} руб.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit-icons.min.js"></script>
+</html>
